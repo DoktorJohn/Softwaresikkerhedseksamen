@@ -1,0 +1,23 @@
+# Local Codex/agent state
+.agents/
+.aws/
+.codex/
+**/.git-fork-backup/
+.software-eksamen.git/
+
+# IDE and user-specific files
+.vs/
+*.user
+*.suo
+.vscode/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# OS/editor leftovers
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
