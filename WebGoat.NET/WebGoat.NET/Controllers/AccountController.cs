@@ -1,10 +1,12 @@
 ﻿using WebGoatCore.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 using WebGoatCore.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using WebGoatCore.Models;
+using WebGoatCore.Domain.Primitives;
 
 namespace WebGoatCore.Controllers
 {
@@ -22,14 +24,50 @@ namespace WebGoatCore.Controllers
             _customerRepository = customerRepository;
         }
 
-        [HttpGet]
+
+        [HttpPost]
         [AllowAnonymous]
-        public IActionResult Login(string? returnUrl)
+        public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            return View(new LoginViewModel
+            if (!ModelState.IsValid)
             {
-                ReturnUrl = returnUrl
-            });
+                return View(model);
+            }
+
+            Username username;
+            NewPassword newPassword;
+
+            try
+            {
+                username = new Username(model.Username);
+                newPassword = new NewPassword(model.Password);
+            }
+            catch (ArgumentException exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                return View(model);
+            }
+
+            var user = new IdentityUser(username.Value)
+            {
+                Email = model.Email
+            };
+
+            var result = await _userManager.CreateAsync(user, newPassword.Value);
+            if (result.Succeeded)
+            {
+                _customerRepository.CreateCustomer(model.CompanyName, username.Value, model.Address, model.City, model.Region, model.PostalCode, model.Country);
+
+                await _signInManager.SignInAsync(user, isPersistent: false);
+                return RedirectToAction("Index", "Home");
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return View(model);
         }
 
         [HttpPost]
@@ -41,7 +79,20 @@ namespace WebGoatCore.Controllers
                 return View(model);
             }
 
-            var result = await _signInManager.PasswordSignInAsync(model.Username, model.Password, model.RememberMe, lockoutOnFailure: true);
+            Username username;
+
+            try
+            {
+                username = new Username(model.Username);
+            }
+
+            catch (ArgumentException exception)
+            {
+                ModelState.AddModelError(nameof(model.Username), exception.Message);
+                return View(model);
+            }
+
+            var result = await _signInManager.PasswordSignInAsync(username.Value, model.Password, model.RememberMe, lockoutOnFailure: true);
 
             if (result.Succeeded)
             {
@@ -66,6 +117,17 @@ namespace WebGoatCore.Controllers
             }
         }
 
+
+        [HttpGet]
+        [AllowAnonymous]
+        public IActionResult Login(string? returnUrl)
+        {
+            return View(new LoginViewModel
+            {
+                ReturnUrl = returnUrl
+            });
+        }
+
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
@@ -79,35 +141,6 @@ namespace WebGoatCore.Controllers
         {
             await _signInManager.SignOutAsync();
             return View(new RegisterViewModel());
-        }
-
-        [HttpPost]
-        [AllowAnonymous]
-        public async Task<IActionResult> Register(RegisterViewModel model)
-        {
-            if (ModelState.IsValid)
-            {
-                var user = new IdentityUser(model.Username)
-                {
-                    Email = model.Email
-                };
-
-                var result = await _userManager.CreateAsync(user, model.Password);
-                if (result.Succeeded)
-                {
-                    _customerRepository.CreateCustomer(model.CompanyName, model.Username, model.Address, model.City, model.Region, model.PostalCode, model.Country);
-
-                    await _signInManager.SignInAsync(user, isPersistent: false);
-                    return RedirectToAction("Index", "Home");
-                }
-
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, error.Description);
-                }
-            }
-
-            return View(model);
         }
 
         public IActionResult MyAccount() => View();
