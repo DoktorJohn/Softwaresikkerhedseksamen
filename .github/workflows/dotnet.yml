@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build, test and dependency scanning
+  test-and-scan:
+    name: Unit tests and third-party dependency scan
     runs-on: ubuntu-latest
 
     steps:
@@ -23,20 +23,14 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      - name: Restore dependencies
-        run: dotnet restore WebGoat.NET/WebGoat.NET.sln -p:NuGetAudit=true -p:NuGetAuditMode=all
+      - name: UnitTests - WebGoat.NET/WebGoat.NET.Tests/UnitTests.cs
+        run: dotnet test WebGoat.NET/WebGoat.NET.sln
 
-      - name: Build solution
-        run: dotnet build WebGoat.NET/WebGoat.NET.sln --no-restore
-
-      - name: Run unit tests
-        run: dotnet test WebGoat.NET/WebGoat.NET.sln --no-build
-
-      - name: Scan NuGet dependencies
+      - name: Scan third-party NuGet dependencies
         run: dotnet package list --project WebGoat.NET/WebGoat.NET/WebGoat.NET.csproj --vulnerable --include-transitive
 
   codeql:
-    name: CodeQL security analysis
+    name: CodeQL SAST analysis
     runs-on: ubuntu-latest
 
     permissions:
@@ -46,6 +40,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -60,7 +59,7 @@ jobs:
               - WebGoat.NET/WebGoat.NET/ViewModels/RegisterViewModel.cs
               - WebGoat.NET/WebGoat.NET/Domain/Primitives/Username.cs
               - WebGoat.NET/WebGoat.NET/Domain/Primitives/NewPassword.cs
-              - WebGoat.NET/WebGoat.NET.Tests/SecurityTests.cs
+              - WebGoat.NET/WebGoat.NET.Tests/UnitTests.cs
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

@@ -5,7 +5,7 @@ using Xunit;
 
 namespace WebGoat.NET.Tests;
 
-public class SecurityTests
+public class UnitTests
 {
     [Fact]
     public void ValidUsernameCanBeCreated()
