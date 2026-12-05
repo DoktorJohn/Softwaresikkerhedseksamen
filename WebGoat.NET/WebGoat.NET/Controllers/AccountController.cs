@@ -42,6 +42,9 @@ namespace WebGoatCore.Controllers
                 username = new Username(model.Username);
                 newPassword = new NewPassword(model.Password);
             }
+
+
+
             catch (ArgumentException exception)
             {
                 ModelState.AddModelError(string.Empty, exception.Message);
