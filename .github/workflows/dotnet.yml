@@ -50,16 +50,14 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: csharp
-          build-mode: none
+          build-mode: manual
           queries: security-extended
-          config: |
-            paths:
-              - WebGoat.NET/WebGoat.NET/Controllers/AccountController.cs
-              - WebGoat.NET/WebGoat.NET/ViewModels/LoginViewModel.cs
-              - WebGoat.NET/WebGoat.NET/ViewModels/RegisterViewModel.cs
-              - WebGoat.NET/WebGoat.NET/Domain/Primitives/Username.cs
-              - WebGoat.NET/WebGoat.NET/Domain/Primitives/NewPassword.cs
-              - WebGoat.NET/WebGoat.NET.Tests/UnitTests.cs
+
+      - name: Restore dependencies for CodeQL
+        run: dotnet restore WebGoat.NET/WebGoat.NET.sln
+
+      - name: Build solution for CodeQL
+        run: dotnet build WebGoat.NET/WebGoat.NET.sln --no-restore --no-incremental
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4

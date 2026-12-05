@@ -10,98 +10,144 @@ public class UnitTests
     [Fact]
     public void ValidUsernameCanBeCreated()
     {
-        var username = new Username("test.user");
+        // Arrange
+        var value = "test.Username";
 
-        Assert.Equal("test.user", username.Value);
+        // Act
+        var username = new Username(value);
+
+        // Assert
+        Assert.Equal(value, username.Value);
     }
 
     [Fact]
     public void EmptyUsernameThrowsArgumentException()
     {
-        Assert.Throws<ArgumentException>(() => new Username(""));
+        // Arrange
+        var value = "";
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => new Username(value));
     }
 
     [Fact]
     public void UsernameWithInvalidLengthThrowsArgumentException()
     {
-        Assert.Throws<ArgumentException>(() => new Username("ab"));
-        Assert.Throws<ArgumentException>(() => new Username(new string('a', 65)));
+        // Arrange
+        var tooShort = "ab";
+        var tooLong = new string('a', 65);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => new Username(tooShort));
+        Assert.Throws<ArgumentException>(() => new Username(tooLong));
     }
 
     [Fact]
     public void UsernameWithInvalidCharactersThrowsArgumentException()
     {
-        Assert.Throws<ArgumentException>(() => new Username("test'user"));
+        // Arrange
+        var value = "test'user";
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => new Username(value));
     }
 
     [Fact]
     public void ValidNewPasswordCanBeCreated()
     {
-        var password = new NewPassword("password123");
+        // Arrange
+        var value = "password123";
 
-        Assert.Equal("password123", password.Value);
+        // Act
+        var password = new NewPassword(value);
+
+        // Assert
+        Assert.Equal(value, password.Value);
     }
 
     [Fact]
     public void EmptyNewPasswordThrowsArgumentException()
     {
-        Assert.Throws<ArgumentException>(() => new NewPassword(""));
+        // Arrange
+        var value = "";
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => new NewPassword(value));
     }
 
     [Fact]
     public void NewPasswordWithInvalidLengthThrowsArgumentException()
     {
-        Assert.Throws<ArgumentException>(() => new NewPassword("short"));
-        Assert.Throws<ArgumentException>(() => new NewPassword(new string('a', 129)));
+        // Arrange
+        var tooShort = "short";
+        var tooLong = new string('a', 129);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => new NewPassword(tooShort));
+        Assert.Throws<ArgumentException>(() => new NewPassword(tooLong));
     }
 
     [Fact]
     public void InvalidLoginViewModelFailsValidation()
     {
+        // Arrange
         var model = new LoginViewModel
         {
             Username = "a",
             Password = ""
         };
 
-        Assert.False(IsValid(model));
+        var context = new ValidationContext(model);
+        var results = new List<ValidationResult>();
+
+        // Act
+        var isValid = Validator.TryValidateObject(model, context, results, true);
+
+        // Assert
+        Assert.False(isValid);
     }
 
     [Fact]
     public void RegisterViewModelWithInvalidEmailFailsValidation()
     {
-        var model = ValidRegisterViewModel();
-        model.Email = "invalid-email";
+        // Arrange
+        var model = new RegisterViewModel
+        {
+            Username = "test.user",
+            Email = "invalid-email",
+            CompanyName = "Test Company",
+            Password = "password123",
+            ConfirmedPassword = "password123"
+        };
+        var context = new ValidationContext(model);
+        var results = new List<ValidationResult>();
 
-        Assert.False(IsValid(model));
+        // Act
+        var isValid = Validator.TryValidateObject(model, context, results, true);
+
+        // Assert
+        Assert.False(isValid);
     }
 
     [Fact]
     public void RegisterViewModelWithDifferentPasswordsFailsValidation()
     {
-        var model = ValidRegisterViewModel();
-        model.ConfirmedPassword = "different123";
-
-        Assert.False(IsValid(model));
-    }
-
-    private static bool IsValid(object model)
-    {
-        var context = new ValidationContext(model);
-        var results = new List<ValidationResult>();
-
-        return Validator.TryValidateObject(model, context, results, true);
-    }
-
-    private static RegisterViewModel ValidRegisterViewModel()
-    {
-        return new RegisterViewModel
+        // Arrange
+        var model = new RegisterViewModel
         {
             Username = "test.user",
             Email = "test@example.com",
             CompanyName = "Test Company",
             Password = "password123",
-            ConfirmedPassword = "password123"
+            ConfirmedPassword = "different123"
         };
+        var context = new ValidationContext(model);
+        var results = new List<ValidationResult>();
+
+        // Act
+        var isValid = Validator.TryValidateObject(model, context, results, true);
+
+        // Assert
+        Assert.False(isValid);
     }
 }
