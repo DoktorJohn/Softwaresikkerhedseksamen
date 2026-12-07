@@ -1,0 +1,130 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Side-1" id="QD1yoKGTPFBmkp30RTjf">
+    <mxGraphModel grid="0" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#ffffff, #121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-1" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;div&gt;&lt;strong&gt;&lt;font style=&quot;font-size: 17px; color: light-dark(transparent, rgb(255, 255, 255));&quot;&gt;HTTP POST /Account/Login&lt;/font&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font&gt;&lt;span style=&quot;font-size: 17px; color: light-dark(transparent, rgb(255, 255, 255));&quot;&gt;(string username, string password)&lt;/span&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;POST /Account/Register&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;(Username, Email, CompanyName, Password, ConfirmedPassword)&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="360" width="360" x="1000" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Klient/frontend&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="640" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;&quot;&gt;&lt;code style=&quot;&quot;&gt;MVC Model Binding&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Register- &amp;amp; LoginViewModel&lt;br&gt;&lt;/code&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/font&gt;AccountController.Register()&lt;br&gt;AccountController.Login()&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;UserManager.CreateAsync(user, password)&lt;br&gt;SignInManager.PasswordSignInAsync(...)&lt;/b&gt;&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="360" width="360" x="1000" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-5" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;NorthwindContext&lt;br&gt;AspNetUsers&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="360" width="360" x="1000" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-7" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1180" y="440" as="sourcePoint" />
+            <mxPoint x="1180" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-11" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=5;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=12;endSize=10;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="500" as="sourcePoint" />
+            <mxPoint x="1480" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Tillidsgrænse&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="610" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-15" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1180" y="1000" as="sourcePoint" />
+            <mxPoint x="1180" y="1120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-16" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=5;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=12;endSize=10;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1060" as="sourcePoint" />
+            <mxPoint x="1480" y="1060" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Tillidsgrænse&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="610" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Server/backend&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="640" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-21" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="1170" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="J0K1-eqGS26Jp77KhZ3S-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Database&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="640" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-2" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="1170" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-3" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="1170" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-6" parent="1" style="text;whiteSpace=wrap;fontSize=16;fontStyle=1" value="UseDeveloperExceptionPage()" vertex="1">
+          <mxGeometry height="40" width="240" x="700" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-7" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;div&gt;&lt;strong&gt;&lt;font style=&quot;font-size: 17px; color: light-dark(transparent, rgb(255, 255, 255));&quot;&gt;HTTP POST /Account/Login&lt;/font&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;&lt;font&gt;&lt;span style=&quot;font-size: 17px; color: light-dark(transparent, rgb(255, 255, 255));&quot;&gt;(string username, string password)&lt;/span&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;POST /Account/Register&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;(Username, Email, CompanyName, Password, ConfirmedPassword)&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="360" width="360" x="2469" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Klient/frontend&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="2109" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-9" parent="1" style="whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;font style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;MVC Model Binding&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Register- &amp;amp; LoginViewModel&lt;br&gt;&lt;/b&gt;&lt;pre dir=&quot;ltr&quot; style=&quot;font-size: 12px;&quot;&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;code&gt;&lt;b&gt;DataAnnotations inputvalidering&lt;/b&gt;&lt;/code&gt;&lt;/font&gt;&lt;/pre&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal;&quot;&gt;&lt;code&gt;&lt;b&gt;- Obligatoriske felter&lt;/b&gt;&lt;/code&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal;&quot;&gt;&lt;code&gt;&lt;b&gt;- Min- og maksimumlængder&lt;/b&gt;&lt;/code&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;- Password og bekræftelse ens&lt;/b&gt;&lt;/code&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal;&quot;&gt;ModelState.IsValid&lt;/b&gt;&lt;/div&gt;&lt;/code&gt;&lt;b&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;/font&gt;&lt;b style=&quot;font-size: 15px;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;/b&gt;&lt;b style=&quot;font-size: 15px;&quot;&gt;Domæneprimitiver &amp;amp; objektinvarians&lt;br&gt;- &lt;/b&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;new Username(model.Username);&lt;br&gt;- new NewPassword(model.Password);&lt;/b&gt;&lt;/span&gt;&lt;b style=&quot;font-size: 15px;&quot;&gt;&lt;br&gt;&lt;/b&gt;&lt;pre dir=&quot;ltr&quot;&gt;&lt;b style=&quot;font-size: 15px;&quot;&gt;&lt;br&gt;AccountController.Register()&lt;br&gt;&lt;/b&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal; font-size: 15px;&quot;&gt;eller&lt;br&gt;&lt;/b&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff)); font-family: Helvetica; white-space: normal; font-size: 15px;&quot;&gt;AccountController.Login()&lt;/b&gt;&lt;/pre&gt;&lt;b style=&quot;font-size: 15px;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;UserManager.CreateAsync(user, password)&lt;br&gt;SignInManager.PasswordSignInAsync(...)&lt;/b&gt;&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="610" width="360" x="2469" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-10" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;NorthwindContext&lt;br&gt;AspNetUsers&lt;/font&gt;&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="360" width="360" x="2461" y="1375" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-11" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2649" y="390" as="sourcePoint" />
+            <mxPoint x="2649" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-12" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=5;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=12;endSize=10;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2349" y="450" as="sourcePoint" />
+            <mxPoint x="2949" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Tillidsgrænse&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="2079" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-14" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2649" y="1240" as="sourcePoint" />
+            <mxPoint x="2649" y="1360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-15" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=8 8;strokeWidth=5;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=12;endSize=10;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2349" y="1220" as="sourcePoint" />
+            <mxPoint x="2949" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Tillidsgrænse&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="2079" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Server/backend&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="2109" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Database&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="2101" y="1515" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-21" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="2639" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-22" parent="1" style="text;whiteSpace=wrap;fontSize=16;fontStyle=1" value="Fail securely" vertex="1">
+          <mxGeometry height="40" width="240" x="2169" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-24" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="2639" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="TUj4y5pLUnE4eyRySk4k-25" parent="1" style="shape=singleArrow;direction=south;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="20" x="2639" y="600" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
